@@ -1,0 +1,30 @@
+{
+  "year": 2022,
+  "analysis": "Post-test paired circular calendar-day block bootstrap",
+  "draws": 5000,
+  "seed_rule": "20221231 + block length in days",
+  "main_block_days": 7,
+  "other_block_days": [
+    3,
+    14
+  ],
+  "quantiles": [
+    0.025,
+    0.975
+  ],
+  "direction": "model minus persistence",
+  "model_refit": false,
+  "shared_station_dates": true,
+  "input_sha256": {
+    "evaluation_plan.json": "67b350b2edfe0a080636318979e2b7e326fe58631ec1f663dda6504e721335cf",
+    "predictions_2022.csv": "2d6b388b225eabd4ea4dda0f4c823d6a526ff0f17d8c05b5b825e98ed5df91e2",
+    "scores_2022.csv": "06ee5d934a14e6d3965502b194263aee1190e3f48cdbb26aa139399ee4d751bd",
+    "planned_comparisons_2022.csv": "aa86e0d1d58d4953de2d31171a8b600df7c0ba1349b3253caf8cf073bd0ed901",
+    "coverage_2022.csv": "6e25a2e3347ee15bfae692902414d931477c979b071f1c3005dd5b23b947988d",
+    "my_ap_dataset.csv": "33a97bd43f0120917b91418ed88be9b08f10617f1a0d8f917a7bc0c3ffcb2988"
+  },
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

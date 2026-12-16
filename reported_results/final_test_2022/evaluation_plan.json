@@ -1,0 +1,92 @@
+{
+  "training_years": [
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "refit": false,
+  "selection_year": 2021,
+  "test_year": 2022,
+  "target": "PM2.5_next",
+  "horizon_hours": 1,
+  "history_hours": 24,
+  "primary": "XGB-AE (200 trees) vs Persistence by pooled MAE",
+  "secondary": "RF21 (100 trees) vs Persistence by pooled RMSE",
+  "selection_note": "The 300-tree model won earlier folds. The smaller 200-tree model gave almost the same 2021 MAE.",
+  "main_methods": [
+    "Persistence",
+    "LR1",
+    "LR21",
+    "RF21",
+    "LSTM24",
+    "SVR21",
+    "XGB-SE",
+    "XGB-AE",
+    "Blend50"
+  ],
+  "supplementary": [
+    "XGB-AE-CV",
+    "Blend-CV"
+  ],
+  "Blend50": "0.5 RF21 + 0.5 XGB-AE",
+  "Blend-CV": "0.5 RF21 + 0.5 XGB-AE-CV",
+  "eligibility": "Same station, consecutive 24-hour inputs through t, observed target at t+1.",
+  "flags": "All eligible pairs first. Unflagged subset as sensitivity only.",
+  "feature_order": [
+    "SO2",
+    "NO2",
+    "CO",
+    "O3",
+    "PM2.5",
+    "PM10",
+    "pm25_lag_1h",
+    "pm25_lag_3h",
+    "pm25_lag_6h",
+    "pm25_lag_12h",
+    "pm25_lag_23h",
+    "pm25_mean_3h",
+    "pm25_mean_6h",
+    "pm25_mean_24h",
+    "pm25_sd_24h",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "is_uttara",
+    "is_tongi"
+  ],
+  "context_order": [
+    "SO2",
+    "NO2",
+    "CO",
+    "O3",
+    "PM10",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "is_uttara",
+    "is_tongi"
+  ],
+  "model_files": {
+    "LR1": "LR1_2017_2020.joblib",
+    "LR21": "LR21_2017_2020.joblib",
+    "RF21": "RF21_2017_2020.joblib",
+    "SVR21": "LinearSVR21_2017_2020.joblib",
+    "LSTM24": "LSTM24_2017_2020.keras",
+    "XGB-SE": "XGB-SE_2017_2020.json",
+    "XGB-AE": "XGB-AE_2017_2020.json",
+    "XGB-AE-CV": "XGB_AE_CV_2017_2020.json"
+  },
+  "sha256": {
+    "LR1": "86572878c6be1f4b8e43277db5b0a523d6ef19bdf021835e0672578fc1756835",
+    "LR21": "71ea77d3f841369615c7dfff1f6339c603f634111f0f39a20bd1956a6b5362fe",
+    "RF21": "bbe9e08c86be1474a9add054a2bf77293dad4d7c31949bc9b299ce47908b09d4",
+    "SVR21": "8ccbc0b02570036eda7b2a8f2757644bf5ec4aa5ae69a386ad021e9f13a095cd",
+    "LSTM24": "3bdd7e43dccd6058e064ec67d86cc12ee3ee7e3aa804c5e0a2f39b37cdef4b2b",
+    "XGB-SE": "3d69aba4d1eb4d5c32d230ecfe674ade3dadde914a08fc8b918db239fa057db8",
+    "XGB-AE": "61242c67861073670b9a33b7778a75bdac95e2e4b25d81cce549edded877a13c",
+    "XGB-AE-CV": "9f2085903f64ffe63a09806ab69ca95ce608bafaa5cda257a973af2f8d6041c0"
+  }
+}
